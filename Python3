@@ -1,0 +1,32 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def removeNodes(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        l = []
+        curr = head
+        while curr:
+            l.append(curr.val)
+            curr = curr.next
+        l = l[::-1]
+        filtered_l = []
+        max_val = 0
+        
+        for val in l:
+            if val >= max_val:
+                filtered_l.append(val)
+                max_val = val
+        filtered_l = filtered_l[::-1]
+        
+        if not filtered_l:
+            return None
+        dummy = ListNode(0)
+        curr = dummy
+        for val in filtered_l:
+            curr.next = ListNode(val)
+            curr = curr.next
+            
+        return dummy.next
